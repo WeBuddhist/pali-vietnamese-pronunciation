@@ -1,0 +1,31 @@
+# Dependencies and generated caches
+node_modules/
+coverage/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
+
+# Local configuration and editor files
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Downloaded reference data and local conversion outputs
+reference-cache/
+pali-reference-cache/
+research_pali_converter/
+output/
+tmp/
+*.db
+*.db.gz
+*.sqlite
+*.sqlite3
+*.zip
+*.tgz
+
+# Keep demo.html tracked: it is the ready-to-open offline demo.

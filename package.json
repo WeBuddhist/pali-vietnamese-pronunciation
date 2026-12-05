@@ -1,0 +1,51 @@
+{
+  "name": "pali-vietnamese-pronunciation",
+  "version": "0.2.0",
+  "description": "Deterministic Roman Pali to Vietnamese pronunciation aids, with source alignment and explicit pronunciation profiles.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./parser": {
+      "types": "./src/pali.d.ts",
+      "import": "./src/pali.js"
+    }
+  },
+  "bin": {
+    "pali-vi": "./bin/pali-vi.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build:demo": "node scripts/build-demo.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webuddhist/pali-vietnamese-converter.git"
+  },
+  "private": true,
+  "files": [
+    ".github",
+    "src",
+    "bin",
+    "index.d.ts",
+    "README.md",
+    "MAPPING.md",
+    "docs",
+    "scripts",
+    "tests",
+    "demo.html",
+    "demo.template.html",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "PUBLISHING.md",
+    "LICENSE"
+  ]
+}
