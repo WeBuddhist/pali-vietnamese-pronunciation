@@ -1,6 +1,6 @@
 # Publish this folder on GitHub
 
-Suggested repository name: **pali-vietnamese-converter**.
+Suggested repository name: **pali-vietnamese-pronunciation**.
 
 Suggested description:
 
@@ -8,13 +8,13 @@ Suggested description:
 
 ## Publish with Git
 
-The intended home is <https://github.com/webuddhist/pali-vietnamese-converter>. To publish this folder to an empty repository:
+The intended home is <https://github.com/webuddhist/pali-vietnamese-pronunciation>. To publish this folder to an empty repository:
 
 ```bash
 git init -b main
 git add .
 git commit -m "Pali Vietnamese pronunciation converter 0.2.0"
-git remote add origin https://github.com/webuddhist/pali-vietnamese-converter.git
+git remote add origin https://github.com/webuddhist/pali-vietnamese-pronunciation.git
 git push -u origin main
 ```
 

@@ -28,7 +28,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/webuddhist/pali-vietnamese-converter.git"
+    "url": "git+https://github.com/webuddhist/pali-vietnamese-pronunciation.git"
   },
   "private": true,
   "files": [

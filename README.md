@@ -47,7 +47,7 @@ convertPaliToVietnamese('bhikkhu dukkha mettā').phoneticText;
 // bích-khu đúc-kha mết-tā
 ```
 
-The folder can also be installed as a local npm dependency using `npm install /path/to/pali-vietnamese-converter`. It has not been published to an npm registry. TypeScript declarations are included in `index.d.ts`.
+The folder can also be installed as a local npm dependency using `npm install /path/to/pali-vietnamese-pronunciation`. It has not been published to an npm registry. TypeScript declarations are included in `index.d.ts`.
 
 ## Choose a profile
 
