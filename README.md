@@ -1,5 +1,7 @@
 # Pāli → Vietnamese pronunciation
 
+> **This repository has moved.** The Vietnamese pronunciation engine now lives in [WeBuddhist/pali_scripts_convertor](https://github.com/WeBuddhist/pali_scripts_convertor), in its `vietnamese/` folder, together with its tests, command-line tool, demo and documentation. The Dart/Flutter version is on that repository's `flutter-lib` branch. This copy is kept for history at engine 0.3.0 and is no longer updated.
+
 **Version 0.3.0 — a working converter with two documented reading profiles.**
 
 Input is Unicode Roman Pāli. Output is a Vietnamese pronunciation aid, with the original text, syllable alignment, phoneme features, rule identifiers and review issues retained. This package does not translate meaning. It works on the actual input words, including their endings; it does not replace them with dictionary lemmas.
