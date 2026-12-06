@@ -2,813 +2,921 @@ TAP version 13
 # Subtest: CLI reads stdin and returns a source-preserving structured record
 ok 1 - CLI reads stdin and returns a source-preserving structured record
   ---
-  duration_ms: 45.307289
+  duration_ms: 73.67617
   type: 'test'
   ...
 # Subtest: CLI applies the selected profile and can emit plain text
 ok 2 - CLI applies the selected profile and can emit plain text
   ---
-  duration_ms: 111.990883
+  duration_ms: 161.130087
   type: 'test'
   ...
 # Subtest: CLI carries explicit nasal settings into its reproducible configuration
 ok 3 - CLI carries explicit nasal settings into its reproducible configuration
   ---
-  duration_ms: 45.211465
+  duration_ms: 71.822735
   type: 'test'
   ...
 # Subtest: JSONL preserves original properties, typed IDs and source text
 ok 4 - JSONL preserves original properties, typed IDs and source text
   ---
-  duration_ms: 47.875672
+  duration_ms: 67.506659
   type: 'test'
   ...
 # Subtest: JSONL never overwrites an existing pronunciation field
 ok 5 - JSONL never overwrites an existing pronunciation field
   ---
-  duration_ms: 42.110086
+  duration_ms: 76.117602
   type: 'test'
   ...
 # Subtest: malformed JSONL does not partially overwrite an output file
 ok 6 - malformed JSONL does not partially overwrite an output file
   ---
-  duration_ms: 53.721275
+  duration_ms: 89.762925
   type: 'test'
   ...
 # Subtest: malformed JSONL is also withheld from stdout
 ok 7 - malformed JSONL is also withheld from stdout
   ---
-  duration_ms: 61.146821
+  duration_ms: 80.505239
   type: 'test'
   ...
 # Subtest: file conversion writes a separate output and preserves its input
 ok 8 - file conversion writes a separate output and preserves its input
   ---
-  duration_ms: 59.470036
+  duration_ms: 86.54753
   type: 'test'
   ...
 # Subtest: CLI rejects the same file and a hardlink alias as output
 ok 9 - CLI rejects the same file and a hardlink alias as output
   ---
-  duration_ms: 77.27211
+  duration_ms: 141.815735
   type: 'test'
   ...
 # Subtest: strict rejection remains a JSON record, but emits no plain output
 ok 10 - strict rejection remains a JSON record, but emits no plain output
   ---
-  duration_ms: 85.254078
+  duration_ms: 146.185879
   type: 'test'
   ...
 # Subtest: JSONL keeps rejected records and returns a nonzero status
 ok 11 - JSONL keeps rejected records and returns a nonzero status
   ---
-  duration_ms: 46.362618
+  duration_ms: 94.616213
   type: 'test'
   ...
 # Subtest: explicit preview is available for unsupported text
 ok 12 - explicit preview is available for unsupported text
   ---
-  duration_ms: 43.496715
+  duration_ms: 69.746088
   type: 'test'
   ...
 # Subtest: CLI explains usage errors and supports help without input
 ok 13 - CLI explains usage errors and supports help without input
   ---
-  duration_ms: 193.933236
+  duration_ms: 329.265379
   type: 'test'
   ...
 # Subtest: vi-study: eight-vowels — All eight written vowels; study preserves macrons and chant distinguishes open short-vowel cues.
 ok 14 - vi-study: eight-vowels — All eight written vowels; study preserves macrons and chant distinguishes open short-vowel cues.
   ---
-  duration_ms: 6.393487
+  duration_ms: 6.82107
   type: 'test'
   ...
 # Subtest: vi-chant: eight-vowels — All eight written vowels; study preserves macrons and chant distinguishes open short-vowel cues.
 ok 15 - vi-chant: eight-vowels — All eight written vowels; study preserves macrons and chant distinguishes open short-vowel cues.
   ---
-  duration_ms: 1.324019
+  duration_ms: 1.11388
   type: 'test'
   ...
 # Subtest: vi-study: ordinary-open-syllables — Short open a differs by profile; o maps to ô.
 ok 16 - vi-study: ordinary-open-syllables — Short open a differs by profile; o maps to ô.
   ---
-  duration_ms: 0.421534
+  duration_ms: 0.332194
   type: 'test'
   ...
 # Subtest: vi-chant: ordinary-open-syllables — Short open a differs by profile; o maps to ô.
 ok 17 - vi-chant: ordinary-open-syllables — Short open a differs by profile; o maps to ô.
   ---
-  duration_ms: 0.176995
+  duration_ms: 1.152994
   type: 'test'
   ...
 # Subtest: vi-study: s-coda-and-short-a — Source s coda becomes the approximate t coda; stop closure receives acute, and closed a differs by profile.
 ok 18 - vi-study: s-coda-and-short-a — Source s coda becomes the approximate t coda; stop closure receives acute, and closed a differs by profile.
   ---
-  duration_ms: 0.625857
+  duration_ms: 0.660518
   type: 'test'
   ...
 # Subtest: vi-chant: s-coda-and-short-a — Source s coda becomes the approximate t coda; stop closure receives acute, and closed a differs by profile.
 ok 19 - vi-chant: s-coda-and-short-a — Source s coda becomes the approximate t coda; stop closure receives acute, and closed a differs by profile.
   ---
-  duration_ms: 0.214512
+  duration_ms: 0.195135
   type: 'test'
   ...
 # Subtest: vi-study: bh-and-consistent-v — Different bh conventions and deliberately consistent v mapping.
 ok 20 - vi-study: bh-and-consistent-v — Different bh conventions and deliberately consistent v mapping.
   ---
-  duration_ms: 1.223697
+  duration_ms: 0.202552
   type: 'test'
   ...
 # Subtest: vi-chant: bh-and-consistent-v — Different bh conventions and deliberately consistent v mapping.
 ok 21 - vi-chant: bh-and-consistent-v — Different bh conventions and deliberately consistent v mapping.
   ---
-  duration_ms: 0.353871
+  duration_ms: 0.135446
   type: 'test'
   ...
 # Subtest: vi-study: voiced-aspirate-and-final-niggahita — Split bud-dhaṃ; preserve the actual ending while applying the profile's dh and final ṃ choices.
 ok 22 - vi-study: voiced-aspirate-and-final-niggahita — Split bud-dhaṃ; preserve the actual ending while applying the profile's dh and final ṃ choices.
   ---
-  duration_ms: 0.444997
+  duration_ms: 0.36709
   type: 'test'
   ...
 # Subtest: vi-chant: voiced-aspirate-and-final-niggahita — Split bud-dhaṃ; preserve the actual ending while applying the profile's dh and final ṃ choices.
 ok 23 - vi-chant: voiced-aspirate-and-final-niggahita — Split bud-dhaṃ; preserve the actual ending while applying the profile's dh and final ṃ choices.
   ---
-  duration_ms: 0.543186
+  duration_ms: 0.341905
   type: 'test'
   ...
 # Subtest: vi-study: written-m-versus-niggahita — The written m coda remains m; only the distinct final ṃ takes the profile's niggahīta spelling.
 ok 24 - vi-study: written-m-versus-niggahita — The written m coda remains m; only the distinct final ṃ takes the profile's niggahīta spelling.
   ---
-  duration_ms: 0.217391
+  duration_ms: 0.217545
   type: 'test'
   ...
 # Subtest: vi-chant: written-m-versus-niggahita — The written m coda remains m; only the distinct final ṃ takes the profile's niggahīta spelling.
 ok 25 - vi-chant: written-m-versus-niggahita — The written m coda remains m; only the distinct final ṃ takes the profile's niggahīta spelling.
   ---
-  duration_ms: 0.136256
+  duration_ms: 0.112651
   type: 'test'
   ...
 # Subtest: vi-study: front-vowel-velar-coda — Split bhik-khu; k coda after i uses ch and an acute mark without changing the original phoneme.
 ok 26 - vi-study: front-vowel-velar-coda — Split bhik-khu; k coda after i uses ch and an acute mark without changing the original phoneme.
   ---
-  duration_ms: 0.180993
+  duration_ms: 0.097527
   type: 'test'
   ...
 # Subtest: vi-chant: front-vowel-velar-coda — Split bhik-khu; k coda after i uses ch and an acute mark without changing the original phoneme.
 ok 27 - vi-chant: front-vowel-velar-coda — Split bhik-khu; k coda after i uses ch and an acute mark without changing the original phoneme.
   ---
-  duration_ms: 0.124485
+  duration_ms: 0.079956
   type: 'test'
   ...
 # Subtest: vi-study: contextual-e-and-long-a — Closed e is rendered ê with the stop cue; the source long ā remains distinct in study.
 ok 28 - vi-study: contextual-e-and-long-a — Closed e is rendered ê with the stop cue; the source long ā remains distinct in study.
   ---
-  duration_ms: 0.121682
+  duration_ms: 0.095773
   type: 'test'
   ...
 # Subtest: vi-chant: contextual-e-and-long-a — Closed e is rendered ê with the stop cue; the source long ā remains distinct in study.
 ok 29 - vi-chant: contextual-e-and-long-a — Closed e is rendered ê with the stop cue; the source long ā remains distinct in study.
   ---
-  duration_ms: 0.096674
+  duration_ms: 0.073084
   type: 'test'
   ...
 # Subtest: vi-study: palatal-nasal-onset-versus-coda — Study keeps the learner coda ñ→n; chant uses the traditional ñ→nh (rime anh), which also replaces closed ă.
 ok 30 - vi-study: palatal-nasal-onset-versus-coda — Study keeps the learner coda ñ→n; chant uses the traditional ñ→nh (rime anh), which also replaces closed ă.
   ---
-  duration_ms: 0.141095
+  duration_ms: 0.110845
   type: 'test'
   ...
 # Subtest: vi-chant: palatal-nasal-onset-versus-coda — Study keeps the learner coda ñ→n; chant uses the traditional ñ→nh (rime anh), which also replaces closed ă.
 ok 31 - vi-chant: palatal-nasal-onset-versus-coda — Study keeps the learner coda ñ→n; chant uses the traditional ñ→nh (rime anh), which also replaces closed ă.
   ---
-  duration_ms: 0.088903
+  duration_ms: 0.06875
   type: 'test'
   ...
 # Subtest: vi-study: velar-before-front-vowel — Vietnamese orthographic adjustment keeps Pāli g+i distinct from the gi cue for j.
 ok 32 - vi-study: velar-before-front-vowel — Vietnamese orthographic adjustment keeps Pāli g+i distinct from the gi cue for j.
   ---
-  duration_ms: 0.077835
+  duration_ms: 0.16419
   type: 'test'
   ...
 # Subtest: vi-chant: velar-before-front-vowel — Vietnamese orthographic adjustment keeps Pāli g+i distinct from the gi cue for j.
 ok 33 - vi-chant: velar-before-front-vowel — Vietnamese orthographic adjustment keeps Pāli g+i distinct from the gi cue for j.
   ---
-  duration_ms: 0.075081
+  duration_ms: 0.12238
   type: 'test'
   ...
 # Subtest: vi-study: gi-short-i-contraction — Study contracts mapped gi plus i; chant uses its distinct j mapping.
 ok 34 - vi-study: gi-short-i-contraction — Study contracts mapped gi plus i; chant uses its distinct j mapping.
   ---
-  duration_ms: 0.141588
+  duration_ms: 0.093587
   type: 'test'
   ...
 # Subtest: vi-chant: gi-short-i-contraction — Study contracts mapped gi plus i; chant uses its distinct j mapping.
 ok 35 - vi-chant: gi-short-i-contraction — Study contracts mapped gi plus i; chant uses its distinct j mapping.
   ---
-  duration_ms: 0.102892
+  duration_ms: 0.084687
   type: 'test'
   ...
 # Subtest: vi-study: gi-long-i-retention — Do not remove the macron from the long ī when rendering study's gi onset.
 ok 36 - vi-study: gi-long-i-retention — Do not remove the macron from the long ī when rendering study's gi onset.
   ---
-  duration_ms: 0.086592
+  duration_ms: 0.101144
   type: 'test'
   ...
 # Subtest: vi-chant: gi-long-i-retention — Do not remove the macron from the long ī when rendering study's gi onset.
 ok 37 - vi-chant: gi-long-i-retention — Do not remove the macron from the long ī when rendering study's gi onset.
   ---
-  duration_ms: 0.082542
+  duration_ms: 0.084477
   type: 'test'
   ...
 # Subtest: vi-study: y-profile-choice — Profile-specific y cue; long ā remains visible only in study's spelling.
 ok 38 - vi-study: y-profile-choice — Profile-specific y cue; long ā remains visible only in study's spelling.
   ---
-  duration_ms: 0.074572
+  duration_ms: 0.085152
   type: 'test'
   ...
 # Subtest: vi-chant: y-profile-choice — Profile-specific y cue; long ā remains visible only in study's spelling.
 ok 39 - vi-chant: y-profile-choice — Profile-specific y cue; long ā remains visible only in study's spelling.
   ---
-  duration_ms: 0.0983
+  duration_ms: 0.080045
   type: 'test'
   ...
 # Subtest: vi-study: retroflex-aspirate-loss — Retroflex place is retained as source metadata even though the display uses th.
 ok 40 - vi-study: retroflex-aspirate-loss — Retroflex place is retained as source metadata even though the display uses th.
   ---
-  duration_ms: 0.104605
+  duration_ms: 0.127658
   type: 'test'
   ...
 # Subtest: vi-chant: retroflex-aspirate-loss — Retroflex place is retained as source metadata even though the display uses th.
 ok 41 - vi-chant: retroflex-aspirate-loss — Retroflex place is retained as source metadata even though the display uses th.
   ---
-  duration_ms: 0.11054
+  duration_ms: 0.177147
   type: 'test'
   ...
 # Subtest: vi-study: within-word-niggahita-assimilation — With assimilation enabled, niggahīta before gh renders ng; profile-specific gh and a choices still apply.
 ok 42 - vi-study: within-word-niggahita-assimilation — With assimilation enabled, niggahīta before gh renders ng; profile-specific gh and a choices still apply.
   ---
-  duration_ms: 0.12174
+  duration_ms: 0.134124
   type: 'test'
   ...
 # Subtest: vi-chant: within-word-niggahita-assimilation — With assimilation enabled, niggahīta before gh renders ng; profile-specific gh and a choices still apply.
 ok 43 - vi-chant: within-word-niggahita-assimilation — With assimilation enabled, niggahīta before gh renders ng; profile-specific gh and a choices still apply.
   ---
-  duration_ms: 0.199451
+  duration_ms: 0.13426
   type: 'test'
   ...
 # Subtest: vi-study: long-vowel-with-stop-cue — A stop-closed long ā retains its macron in study and also takes acute; the complex onset is preserved for review.
 ok 44 - vi-study: long-vowel-with-stop-cue — A stop-closed long ā retains its macron in study and also takes acute; the complex onset is preserved for review.
   ---
-  duration_ms: 0.261282
+  duration_ms: 0.234173
   type: 'test'
   ...
 # Subtest: vi-chant: long-vowel-with-stop-cue — A stop-closed long ā retains its macron in study and also takes acute; the complex onset is preserved for review.
 ok 45 - vi-chant: long-vowel-with-stop-cue — A stop-closed long ā retains its macron in study and also takes acute; the complex onset is preserved for review.
   ---
-  duration_ms: 0.14961
+  duration_ms: 0.132549
   type: 'test'
   ...
 # Subtest: vi-study: ey-glide-and-following-y-onset — Study ey→êi and traditional-style chant ey→ây are coda-glide cues; retain the next y onset and three source syllables.
 ok 46 - vi-study: ey-glide-and-following-y-onset — Study ey→êi and traditional-style chant ey→ây are coda-glide cues; retain the next y onset and three source syllables.
   ---
-  duration_ms: 0.12491
+  duration_ms: 0.106527
   type: 'test'
   ...
 # Subtest: vi-chant: ey-glide-and-following-y-onset — Study ey→êi and traditional-style chant ey→ây are coda-glide cues; retain the next y onset and three source syllables.
 ok 47 - vi-chant: ey-glide-and-following-y-onset — Study ey→êi and traditional-style chant ey→ây are coda-glide cues; retain the next y onset and three source syllables.
   ---
-  duration_ms: 0.282536
+  duration_ms: 0.198949
   type: 'test'
   ...
 # Subtest: vi-study: ay-glide-overrides-closed-a — The selected chant ay→ây cue overrides generic short-closed-a→ă; the glide does not add a syllable.
 ok 48 - vi-study: ay-glide-overrides-closed-a — The selected chant ay→ây cue overrides generic short-closed-a→ă; the glide does not add a syllable.
   ---
-  duration_ms: 0.14245
+  duration_ms: 0.201305
   type: 'test'
   ...
 # Subtest: vi-chant: ay-glide-overrides-closed-a — The selected chant ay→ây cue overrides generic short-closed-a→ă; the glide does not add a syllable.
 ok 49 - vi-chant: ay-glide-overrides-closed-a — The selected chant ay→ây cue overrides generic short-closed-a→ă; the glide does not add a syllable.
   ---
-  duration_ms: 0.145098
+  duration_ms: 0.128747
   type: 'test'
   ...
 # Subtest: vi-study: iy-retains-coda-y — Retain coda y after i instead of producing ii; the second y remains the following onset.
 ok 50 - vi-study: iy-retains-coda-y — Retain coda y after i instead of producing ii; the second y remains the following onset.
   ---
-  duration_ms: 0.118008
+  duration_ms: 0.110857
   type: 'test'
   ...
 # Subtest: vi-chant: iy-retains-coda-y — Retain coda y after i instead of producing ii; the second y remains the following onset.
 ok 51 - vi-chant: iy-retains-coda-y — Retain coda y after i instead of producing ii; the second y remains the following onset.
   ---
-  duration_ms: 0.104985
+  duration_ms: 0.095352
   type: 'test'
   ...
 # Subtest: vi-study: uy-glide — Both profiles use ui as a glide cue within one syllable; final niggahīta still follows the selected profile.
 ok 52 - vi-study: uy-glide — Both profiles use ui as a glide cue within one syllable; final niggahīta still follows the selected profile.
   ---
-  duration_ms: 0.182661
+  duration_ms: 0.089414
   type: 'test'
   ...
 # Subtest: vi-chant: uy-glide — Both profiles use ui as a glide cue within one syllable; final niggahīta still follows the selected profile.
 ok 53 - vi-chant: uy-glide — Both profiles use ui as a glide cue within one syllable; final niggahīta still follows the selected profile.
   ---
-  duration_ms: 0.177628
+  duration_ms: 0.154457
   type: 'test'
   ...
 # Subtest: vi-study: stop-glide-cluster-after-nasal — A three-consonant group keeps d+r together as the next onset; the first syllable ends in the nasal, not in a stop.
 ok 54 - vi-study: stop-glide-cluster-after-nasal — A three-consonant group keeps d+r together as the next onset; the first syllable ends in the nasal, not in a stop.
   ---
-  duration_ms: 0.151415
+  duration_ms: 1.632257
   type: 'test'
   ...
 # Subtest: vi-chant: stop-glide-cluster-after-nasal — A three-consonant group keeps d+r together as the next onset; the first syllable ends in the nasal, not in a stop.
 ok 55 - vi-chant: stop-glide-cluster-after-nasal — A three-consonant group keeps d+r together as the next onset; the first syllable ends in the nasal, not in a stop.
   ---
-  duration_ms: 0.129526
+  duration_ms: 0.308703
   type: 'test'
   ...
 # Subtest: vi-study: absolutive-tvaa — n closes the first syllable and t+v begin the next.
 ok 56 - vi-study: absolutive-tvaa — n closes the first syllable and t+v begin the next.
   ---
-  duration_ms: 0.14672
+  duration_ms: 0.170577
   type: 'test'
   ...
 # Subtest: vi-chant: absolutive-tvaa — n closes the first syllable and t+v begin the next.
 ok 57 - vi-chant: absolutive-tvaa — n closes the first syllable and t+v begin the next.
   ---
-  duration_ms: 0.122621
+  duration_ms: 0.135372
   type: 'test'
   ...
 # Subtest: vi-study: palatal-nasal-before-stop — Chant coda ñ→nh after a.
 ok 58 - vi-study: palatal-nasal-before-stop — Chant coda ñ→nh after a.
   ---
-  duration_ms: 0.105888
+  duration_ms: 0.120997
   type: 'test'
   ...
 # Subtest: vi-chant: palatal-nasal-before-stop — Chant coda ñ→nh after a.
 ok 59 - vi-chant: palatal-nasal-before-stop — Chant coda ñ→nh after a.
   ---
-  duration_ms: 0.098661
+  duration_ms: 0.120253
   type: 'test'
   ...
 # Subtest: vi-study: palatal-nasal-after-back-vowel — Vietnamese has no rime unh, so coda ñ after u stays n in both profiles.
 ok 60 - vi-study: palatal-nasal-after-back-vowel — Vietnamese has no rime unh, so coda ñ after u stays n in both profiles.
   ---
-  duration_ms: 0.981302
+  duration_ms: 0.107369
   type: 'test'
   ...
 # Subtest: vi-chant: palatal-nasal-after-back-vowel — Vietnamese has no rime unh, so coda ñ after u stays n in both profiles.
 ok 61 - vi-chant: palatal-nasal-after-back-vowel — Vietnamese has no rime unh, so coda ñ after u stays n in both profiles.
   ---
-  duration_ms: 0.254187
+  duration_ms: 0.106587
   type: 'test'
   ...
 # Subtest: vi-study: jh-reading — Chant reads jh with the same ch cue as j, as in the worked examples of the teaching table.
 ok 62 - vi-study: jh-reading — Chant reads jh with the same ch cue as j, as in the worked examples of the teaching table.
   ---
-  duration_ms: 0.116326
+  duration_ms: 0.157873
   type: 'test'
   ...
 # Subtest: vi-chant: jh-reading — Chant reads jh with the same ch cue as j, as in the worked examples of the teaching table.
 ok 63 - vi-chant: jh-reading — Chant reads jh with the same ch cue as j, as in the worked examples of the teaching table.
   ---
-  duration_ms: 0.093769
+  duration_ms: 0.119531
   type: 'test'
   ...
 # Subtest: vi-study: lateral-coda — Study keeps the written l coda; chant uses the traditional n cue.
 ok 64 - vi-study: lateral-coda — Study keeps the written l coda; chant uses the traditional n cue.
   ---
-  duration_ms: 0.095951
+  duration_ms: 0.113887
   type: 'test'
   ...
 # Subtest: vi-chant: lateral-coda — Study keeps the written l coda; chant uses the traditional n cue.
 ok 65 - vi-chant: lateral-coda — Study keeps the written l coda; chant uses the traditional n cue.
   ---
-  duration_ms: 0.087411
+  duration_ms: 0.109045
   type: 'test'
   ...
 # Subtest: vi-study: vh-onset — v+h begin the following syllable; no non-Vietnamese v coda is produced.
 ok 66 - vi-study: vh-onset — v+h begin the following syllable; no non-Vietnamese v coda is produced.
   ---
-  duration_ms: 0.097674
+  duration_ms: 0.110597
   type: 'test'
   ...
 # Subtest: vi-chant: vh-onset — v+h begin the following syllable; no non-Vietnamese v coda is produced.
 ok 67 - vi-chant: vh-onset — v+h begin the following syllable; no non-Vietnamese v coda is produced.
   ---
-  duration_ms: 0.099425
+  duration_ms: 0.121244
   type: 'test'
   ...
 # Subtest: vi-study: kv-as-qu — k+v is spelled with Vietnamese qu.
 ok 68 - vi-study: kv-as-qu — k+v is spelled with Vietnamese qu.
   ---
-  duration_ms: 0.148024
+  duration_ms: 0.118915
   type: 'test'
   ...
 # Subtest: vi-chant: kv-as-qu — k+v is spelled with Vietnamese qu.
 ok 69 - vi-chant: kv-as-qu — k+v is spelled with Vietnamese qu.
   ---
-  duration_ms: 0.110024
+  duration_ms: 0.152282
   type: 'test'
   ...
 # Subtest: vi-study: elision-apostrophe — The consonant left by an elided vowel joins the following syllable; the apostrophe is not a sound.
 ok 70 - vi-study: elision-apostrophe — The consonant left by an elided vowel joins the following syllable; the apostrophe is not a sound.
   ---
-  duration_ms: 0.281636
+  duration_ms: 0.561442
   type: 'test'
   ...
 # Subtest: vi-chant: elision-apostrophe — The consonant left by an elided vowel joins the following syllable; the apostrophe is not a sound.
 ok 71 - vi-chant: elision-apostrophe — The consonant left by an elided vowel joins the following syllable; the apostrophe is not a sound.
   ---
-  duration_ms: 0.116216
+  duration_ms: 0.226874
   type: 'test'
   ...
 # Subtest: vi-study: n-for-velar-nasal — Editions that write n before a velar stop are read with ng.
 ok 72 - vi-study: n-for-velar-nasal — Editions that write n before a velar stop are read with ng.
   ---
-  duration_ms: 0.097532
+  duration_ms: 0.279417
   type: 'test'
   ...
 # Subtest: vi-chant: n-for-velar-nasal — Editions that write n before a velar stop are read with ng.
 ok 73 - vi-chant: n-for-velar-nasal — Editions that write n before a velar stop are read with ng.
   ---
-  duration_ms: 0.087182
+  duration_ms: 0.160359
   type: 'test'
   ...
 # Subtest: vi-study: s-before-nasal — s closing a syllable before m keeps the stop-like t cue.
 ok 74 - vi-study: s-before-nasal — s closing a syllable before m keeps the stop-like t cue.
   ---
-  duration_ms: 0.090213
+  duration_ms: 0.161016
   type: 'test'
   ...
 # Subtest: vi-chant: s-before-nasal — s closing a syllable before m keeps the stop-like t cue.
 ok 75 - vi-chant: s-before-nasal — s closing a syllable before m keeps the stop-like t cue.
   ---
-  duration_ms: 0.144881
+  duration_ms: 0.143493
+  type: 'test'
+  ...
+# Subtest: vi-study: hm-read-as-mh — Written hm is read mh, as the living recitation traditions do; Vietnamese cannot end a syllable in h.
+ok 76 - vi-study: hm-read-as-mh — Written hm is read mh, as the living recitation traditions do; Vietnamese cannot end a syllable in h.
+  ---
+  duration_ms: 0.150474
+  type: 'test'
+  ...
+# Subtest: vi-chant: hm-read-as-mh — Written hm is read mh, as the living recitation traditions do; Vietnamese cannot end a syllable in h.
+ok 77 - vi-chant: hm-read-as-mh — Written hm is read mh, as the living recitation traditions do; Vietnamese cannot end a syllable in h.
+  ---
+  duration_ms: 0.191911
+  type: 'test'
+  ...
+# Subtest: vi-study: hm-long-vowel — The same reading after a long vowel.
+ok 78 - vi-study: hm-long-vowel — The same reading after a long vowel.
+  ---
+  duration_ms: 0.193572
+  type: 'test'
+  ...
+# Subtest: vi-chant: hm-long-vowel — The same reading after a long vowel.
+ok 79 - vi-chant: hm-long-vowel — The same reading after a long vowel.
+  ---
+  duration_ms: 0.184577
+  type: 'test'
+  ...
+# Subtest: vi-study: spaced-elision — Editions that put a space after the elision apostrophe are read the same way.
+ok 80 - vi-study: spaced-elision — Editions that put a space after the elision apostrophe are read the same way.
+  ---
+  duration_ms: 0.170358
+  type: 'test'
+  ...
+# Subtest: vi-chant: spaced-elision — Editions that put a space after the elision apostrophe are read the same way.
+ok 81 - vi-chant: spaced-elision — Editions that put a space after the elision apostrophe are read the same way.
+  ---
+  duration_ms: 0.160713
+  type: 'test'
+  ...
+# Subtest: vi-study: editorial-hyphen — A hyphen between letters is editorial; the sandhi consonant joins the next syllable.
+ok 82 - vi-study: editorial-hyphen — A hyphen between letters is editorial; the sandhi consonant joins the next syllable.
+  ---
+  duration_ms: 0.232054
+  type: 'test'
+  ...
+# Subtest: vi-chant: editorial-hyphen — A hyphen between letters is editorial; the sandhi consonant joins the next syllable.
+ok 83 - vi-chant: editorial-hyphen — A hyphen between letters is editorial; the sandhi consonant joins the next syllable.
+  ---
+  duration_ms: 0.174919
+  type: 'test'
+  ...
+# Subtest: vi-study: circumflex-sandhi-vowel — A circumflex marks a contracted long vowel in older editions.
+ok 84 - vi-study: circumflex-sandhi-vowel — A circumflex marks a contracted long vowel in older editions.
+  ---
+  duration_ms: 0.335566
+  type: 'test'
+  ...
+# Subtest: vi-chant: circumflex-sandhi-vowel — A circumflex marks a contracted long vowel in older editions.
+ok 85 - vi-chant: circumflex-sandhi-vowel — A circumflex marks a contracted long vowel in older editions.
+  ---
+  duration_ms: 0.462193
+  type: 'test'
+  ...
+# Subtest: vi-study: sandhi-final-palatal-nasal — A word-final ñ before c is ordinary sandhi spelling.
+ok 86 - vi-study: sandhi-final-palatal-nasal — A word-final ñ before c is ordinary sandhi spelling.
+  ---
+  duration_ms: 1.005535
+  type: 'test'
+  ...
+# Subtest: vi-chant: sandhi-final-palatal-nasal — A word-final ñ before c is ordinary sandhi spelling.
+ok 87 - vi-chant: sandhi-final-palatal-nasal — A word-final ñ before c is ordinary sandhi spelling.
+  ---
+  duration_ms: 0.933376
+  type: 'test'
+  ...
+# Subtest: vi-study: v-before-y — v cannot close a Vietnamese syllable, so v+y begin the next one.
+ok 88 - vi-study: v-before-y — v cannot close a Vietnamese syllable, so v+y begin the next one.
+  ---
+  duration_ms: 0.336802
+  type: 'test'
+  ...
+# Subtest: vi-chant: v-before-y — v cannot close a Vietnamese syllable, so v+y begin the next one.
+ok 89 - vi-chant: v-before-y — v cannot close a Vietnamese syllable, so v+y begin the next one.
+  ---
+  duration_ms: 0.250708
   type: 'test'
   ...
 # Subtest: refuge phrase retains every vowel and the inflected final nasal
-ok 76 - refuge phrase retains every vowel and the inflected final nasal
+ok 90 - refuge phrase retains every vowel and the inflected final nasal
   ---
-  duration_ms: 0.319069
+  duration_ms: 1.559736
   type: 'test'
   ...
 # Subtest: upper case, title case and punctuation survive without paragraph reformatting
-ok 77 - upper case, title case and punctuation survive without paragraph reformatting
+ok 91 - upper case, title case and punctuation survive without paragraph reformatting
   ---
-  duration_ms: 0.259407
+  duration_ms: 0.552997
   type: 'test'
   ...
 # Subtest: display collisions do not erase distinct underlying consonants or vowels
-ok 78 - display collisions do not erase distinct underlying consonants or vowels
+ok 92 - display collisions do not erase distinct underlying consonants or vowels
   ---
-  duration_ms: 0.256937
+  duration_ms: 0.39917
   type: 'test'
   ...
 # Subtest: long ī/ū collisions in traditional display are explicitly reported
-ok 79 - long ī/ū collisions in traditional display are explicitly reported
+ok 93 - long ī/ū collisions in traditional display are explicitly reported
   ---
-  duration_ms: 0.258721
+  duration_ms: 0.315445
   type: 'test'
   ...
 # Subtest: normalization changes distinguish NFC composition from niggahīta spelling aliases
-ok 80 - normalization changes distinguish NFC composition from niggahīta spelling aliases
+ok 94 - normalization changes distinguish NFC composition from niggahīta spelling aliases
   ---
-  duration_ms: 1.020479
+  duration_ms: 1.210014
   type: 'test'
   ...
 # Subtest: profiles cannot be mutated by callers
-ok 81 - profiles cannot be mutated by callers
+ok 95 - profiles cannot be mutated by callers
   ---
-  duration_ms: 0.486668
+  duration_ms: 0.637346
   type: 'test'
   ...
 # Subtest: ordinary chant text no longer asks for review of routine conjuncts
-ok 82 - ordinary chant text no longer asks for review of routine conjuncts
+ok 96 - ordinary chant text no longer asks for review of routine conjuncts
   ---
-  duration_ms: 2.350322
+  duration_ms: 2.058124
   type: 'test'
   ...
 # Subtest: elided words convert in strict mode and keep closing quotation marks
-ok 83 - elided words convert in strict mode and keep closing quotation marks
+ok 97 - elided words convert in strict mode and keep closing quotation marks
   ---
-  duration_ms: 0.552044
+  duration_ms: 0.96955
   type: 'test'
   ...
 # Subtest: niggahīta before a palatal follows the profile palatal-nasal coda
-ok 84 - niggahīta before a palatal follows the profile palatal-nasal coda
+ok 98 - niggahīta before a palatal follows the profile palatal-nasal coda
   ---
-  duration_ms: 0.440336
+  duration_ms: 0.904378
   type: 'test'
   ...
 # Subtest: ñ coda uses nh only where Vietnamese has the rime
-ok 85 - ñ coda uses nh only where Vietnamese has the rime
+ok 99 - ñ coda uses nh only where Vietnamese has the rime
   ---
-  duration_ms: 0.288319
+  duration_ms: 0.509187
   type: 'test'
   ...
 # Subtest: written n before a velar is read ng and reported
-ok 86 - written n before a velar is read ng and reported
+ok 100 - written n before a velar is read ng and reported
   ---
-  duration_ms: 0.232418
+  duration_ms: 0.338048
   type: 'test'
   ...
 # Subtest: labialV glide gives the traditional w-like reading of v
-ok 87 - labialV glide gives the traditional w-like reading of v
+ok 101 - labialV glide gives the traditional w-like reading of v
   ---
-  duration_ms: 0.965192
+  duration_ms: 2.352261
   type: 'test'
   ...
 # Subtest: every glide reading is still aligned to its source syllable
-ok 88 - every glide reading is still aligned to its source syllable
+ok 102 - every glide reading is still aligned to its source syllable
   ---
-  duration_ms: 0.315016
+  duration_ms: 0.385868
+  type: 'test'
+  ...
+# Subtest: brahma is read bram-ha, reported as information, with the source unchanged
+ok 103 - brahma is read bram-ha, reported as information, with the source unchanged
+  ---
+  duration_ms: 0.515855
+  type: 'test'
+  ...
+# Subtest: a verse in an older edition style converts in strict mode
+ok 104 - a verse in an older edition style converts in strict mode
+  ---
+  duration_ms: 0.905687
   type: 'test'
   ...
 # Subtest: standalone demo has no external script, stylesheet or embedded resource dependency
-ok 89 - standalone demo has no external script, stylesheet or embedded resource dependency
+ok 105 - standalone demo has no external script, stylesheet or embedded resource dependency
   ---
-  duration_ms: 1.040829
+  duration_ms: 1.529368
   type: 'test'
   ...
 # Subtest: demo initially converts through the current API and labels the result unreviewed
-ok 90 - demo initially converts through the current API and labels the result unreviewed
+ok 106 - demo initially converts through the current API and labels the result unreviewed
   ---
-  duration_ms: 9.202709
+  duration_ms: 14.828704
   type: 'test'
   ...
 # Subtest: demo profile selection reaches the conversion configuration
-ok 91 - demo profile selection reaches the conversion configuration
+ok 107 - demo profile selection reaches the conversion configuration
   ---
-  duration_ms: 2.086469
+  duration_ms: 3.091741
   type: 'test'
   ...
 # Subtest: demo refuge example preserves three source and output lines
-ok 92 - demo refuge example preserves three source and output lines
+ok 108 - demo refuge example preserves three source and output lines
   ---
-  duration_ms: 1.866295
+  duration_ms: 4.015
   type: 'test'
   ...
 # Subtest: demo exposes explicit nasal settings without changing their default
-ok 93 - demo exposes explicit nasal settings without changing their default
+ok 109 - demo exposes explicit nasal settings without changing their default
   ---
-  duration_ms: 2.700669
+  duration_ms: 2.656338
   type: 'test'
   ...
 # Subtest: demo exposes the traditional v glide without changing the default
-ok 94 - demo exposes the traditional v glide without changing the default
+ok 110 - demo exposes the traditional v glide without changing the default
   ---
-  duration_ms: 1.557711
+  duration_ms: 2.494945
   type: 'test'
   ...
 # Subtest: demo withholds a complete reading when strict conversion is rejected
-ok 95 - demo withholds a complete reading when strict conversion is rejected
+ok 111 - demo withholds a complete reading when strict conversion is rejected
   ---
-  duration_ms: 1.897904
+  duration_ms: 2.773012
   type: 'test'
   ...
 # Subtest: demo marks partial preview explicitly and exports it as unreviewed
-ok 96 - demo marks partial preview explicitly and exports it as unreviewed
+ok 112 - demo marks partial preview explicitly and exports it as unreviewed
   ---
-  duration_ms: 2.271625
+  duration_ms: 3.796753
   type: 'test'
   ...
 # Subtest: demo JSON download retains the full source and selected settings
-ok 97 - demo JSON download retains the full source and selected settings
+ok 113 - demo JSON download retains the full source and selected settings
   ---
-  duration_ms: 2.411172
+  duration_ms: 3.425837
   type: 'test'
   ...
 # Subtest: demo groups repeated issues for display while exporting every occurrence
-ok 98 - demo groups repeated issues for display while exporting every occurrence
+ok 114 - demo groups repeated issues for display while exporting every occurrence
   ---
-  duration_ms: 2.768045
+  duration_ms: 3.529008
   type: 'test'
   ...
 # Subtest: demo handles HTML-shaped source through text-only DOM operations
-ok 99 - demo handles HTML-shaped source through text-only DOM operations
+ok 115 - demo handles HTML-shaped source through text-only DOM operations
   ---
-  duration_ms: 1.627673
+  duration_ms: 2.247407
   type: 'test'
   ...
 # Subtest: demo recovers from unsupported input and handles an empty text box
-ok 100 - demo recovers from unsupported input and handles an empty text box
+ok 116 - demo recovers from unsupported input and handles an empty text box
   ---
-  duration_ms: 1.587908
+  duration_ms: 2.217465
   type: 'test'
   ...
 # Subtest: demo disables stale export while a typed edit is waiting to convert
-ok 101 - demo disables stale export while a typed edit is waiting to convert
+ok 117 - demo disables stale export while a typed edit is waiting to convert
   ---
-  duration_ms: 1.452114
+  duration_ms: 3.312385
   type: 'test'
   ...
 # Subtest: raw, normalized, and output spans reconstruct mixed Unicode input exactly once
-ok 102 - raw, normalized, and output spans reconstruct mixed Unicode input exactly once
+ok 118 - raw, normalized, and output spans reconstruct mixed Unicode input exactly once
   ---
-  duration_ms: 12.226188
+  duration_ms: 21.312652
   type: 'test'
   ...
 # Subtest: NFC-equivalent Pāli has identical readings while retaining different raw input
-ok 103 - NFC-equivalent Pāli has identical readings while retaining different raw input
+ok 119 - NFC-equivalent Pāli has identical readings while retaining different raw input
   ---
-  duration_ms: 0.741033
+  duration_ms: 1.375102
   type: 'test'
   ...
 # Subtest: strict mode rejects unknown input while preview marks and preserves each unresolved word
-ok 104 - strict mode rejects unknown input while preview marks and preserves each unresolved word
+ok 120 - strict mode rejects unknown input while preview marks and preserves each unresolved word
   ---
-  duration_ms: 0.630052
+  duration_ms: 1.663748
   type: 'test'
   ...
 # Subtest: review warnings remain visible even when structural conversion completes
-ok 105 - review warnings remain visible even when structural conversion completes
+ok 121 - review warnings remain visible even when structural conversion completes
   ---
-  duration_ms: 0.230573
+  duration_ms: 0.423078
   type: 'test'
   ...
 # Subtest: generated mappings are not fed through other source-replacement rules
-ok 106 - generated mappings are not fed through other source-replacement rules
+ok 122 - generated mappings are not fed through other source-replacement rules
   ---
-  duration_ms: 0.321736
+  duration_ms: 0.415708
   type: 'test'
   ...
 # Subtest: unsupported profiles, including prototype-property names, are rejected
-ok 107 - unsupported profiles, including prototype-property names, are rejected
+ok 123 - unsupported profiles, including prototype-property names, are rejected
   ---
-  duration_ms: 0.377603
+  duration_ms: 0.589574
   type: 'test'
   ...
 # Subtest: invalid option types or values fail explicitly
-ok 108 - invalid option types or values fail explicitly
+ok 124 - invalid option types or values fail explicitly
   ---
-  duration_ms: 0.596173
+  duration_ms: 0.932763
   type: 'test'
   ...
 # Subtest: original punctuation, numbers, spacing, and line breaks pass through unchanged
-ok 109 - original punctuation, numbers, spacing, and line breaks pass through unchanged
+ok 125 - original punctuation, numbers, spacing, and line breaks pass through unchanged
   ---
-  duration_ms: 0.383113
+  duration_ms: 0.656243
   type: 'test'
   ...
 # Subtest: custom multi-code-point separators have output spans but consume no source
-ok 110 - custom multi-code-point separators have output spans but consume no source
+ok 126 - custom multi-code-point separators have output spans but consume no source
   ---
-  duration_ms: 0.78675
+  duration_ms: 1.1789
   type: 'test'
   ...
 # Subtest: niggahīta context is local to its word and independent of following words or line breaks
-ok 111 - niggahīta context is local to its word and independent of following words or line breaks
+ok 127 - niggahīta context is local to its word and independent of following words or line breaks
   ---
-  duration_ms: 3.588506
+  duration_ms: 5.999001
   type: 'test'
   ...
 # Subtest: study stop accents retain long macrons and distinguish all three short-long pairs
-ok 112 - study stop accents retain long macrons and distinguish all three short-long pairs
+ok 128 - study stop accents retain long macrons and distinguish all three short-long pairs
   ---
-  duration_ms: 0.504126
+  duration_ms: 0.901199
   type: 'test'
   ...
 # Subtest: chant length collisions retain quantity metadata and explicitly report the display loss
-ok 113 - chant length collisions retain quantity metadata and explicitly report the display loss
+ok 129 - chant length collisions retain quantity metadata and explicitly report the display loss
   ---
-  duration_ms: 0.300885
+  duration_ms: 0.987987
   type: 'test'
   ...
 # Subtest: conversion is deterministic and does not mutate the caller’s frozen options
-ok 114 - conversion is deterministic and does not mutate the caller’s frozen options
+ok 130 - conversion is deterministic and does not mutate the caller’s frozen options
   ---
-  duration_ms: 2.088786
+  duration_ms: 3.14098
   type: 'test'
   ...
 # Subtest: 1,000 seeded synthetic supported strings preserve all source and output units
-ok 115 - 1,000 seeded synthetic supported strings preserve all source and output units
+ok 131 - 1,000 seeded synthetic supported strings preserve all source and output units
   ---
-  duration_ms: 181.025875
+  duration_ms: 444.313485
   type: 'test'
   ...
 # Subtest: NFC, niggahīta alias, and uppercase preservation retain raw code-point spans
-ok 116 - NFC, niggahīta alias, and uppercase preservation retain raw code-point spans
+ok 132 - NFC, niggahīta alias, and uppercase preservation retain raw code-point spans
   ---
-  duration_ms: 1.384299
+  duration_ms: 2.786989
   type: 'test'
   ...
 # Subtest: normalization spans partition raw and normalized text, including reorder and Hangul
-ok 117 - normalization spans partition raw and normalized text, including reorder and Hangul
+ok 133 - normalization spans partition raw and normalized text, including reorder and Hangul
   ---
-  duration_ms: 0.311702
+  duration_ms: 0.681437
   type: 'test'
   ...
 # Subtest: all text is covered once by word/separator tokens with code-point positions
-ok 118 - all text is covered once by word/separator tokens with code-point positions
+ok 134 - all text is covered once by word/separator tokens with code-point positions
   ---
-  duration_ms: 2.693231
+  duration_ms: 5.868208
   type: 'test'
   ...
 # Subtest: symbol normalization expansions and emoji marks preserve one raw ownership span
-ok 119 - symbol normalization expansions and emoji marks preserve one raw ownership span
+ok 135 - symbol normalization expansions and emoji marks preserve one raw ownership span
   ---
-  duration_ms: 0.212314
+  duration_ms: 0.409808
   type: 'test'
   ...
 # Subtest: aspirates are single graphemes and geminates split without inserting vowels
-ok 120 - aspirates are single graphemes and geminates split without inserting vowels
+ok 136 - aspirates are single graphemes and geminates split without inserting vowels
   ---
-  duration_ms: 1.698343
+  duration_ms: 2.771533
   type: 'test'
   ...
 # Subtest: all ten aspirated digraphs tokenize with their full source spans
-ok 121 - all ten aspirated digraphs tokenize with their full source spans
+ok 137 - all ten aspirated digraphs tokenize with their full source spans
   ---
-  duration_ms: 0.21375
+  duration_ms: 0.512772
   type: 'test'
   ...
 # Subtest: quantity distinguishes contextual e/o, written length, and syllable closure
-ok 122 - quantity distinguishes contextual e/o, written length, and syllable closure
+ok 138 - quantity distinguishes contextual e/o, written length, and syllable closure
   ---
-  duration_ms: 0.251036
+  duration_ms: 0.594078
   type: 'test'
   ...
 # Subtest: adjacent vowels remain separate nuclei, including ai and au
-ok 123 - adjacent vowels remain separate nuclei, including ai and au
+ok 139 - adjacent vowels remain separate nuclei, including ai and au
   ---
-  duration_ms: 0.103394
+  duration_ms: 0.280785
   type: 'test'
   ...
 # Subtest: unfamiliar Unicode letters and combining marks stay in words and report errors
-ok 124 - unfamiliar Unicode letters and combining marks stay in words and report errors
+ok 140 - unfamiliar Unicode letters and combining marks stay in words and report errors
   ---
-  duration_ms: 0.418282
+  duration_ms: 0.854431
   type: 'test'
   ...
 # Subtest: vowel-less sequences are preserved and flagged, not given invented vowels
-ok 125 - vowel-less sequences are preserved and flagged, not given invented vowels
+ok 141 - vowel-less sequences are preserved and flagged, not given invented vowels
   ---
-  duration_ms: 0.235404
+  duration_ms: 0.508162
   type: 'test'
   ...
 # Subtest: complex valid clusters expose review issues at their exact source boundaries
-ok 126 - complex valid clusters expose review issues at their exact source boundaries
+ok 142 - complex valid clusters expose review issues at their exact source boundaries
   ---
-  duration_ms: 0.232509
+  duration_ms: 0.663109
   type: 'test'
   ...
 # Subtest: niggahīta remains a coda; invalid positions are explicit
-ok 127 - niggahīta remains a coda; invalid positions are explicit
+ok 143 - niggahīta remains a coda; invalid positions are explicit
   ---
-  duration_ms: 0.210338
+  duration_ms: 0.380039
   type: 'test'
   ...
 # Subtest: syllable and grapheme spans reconstruct supported words without source loss
-ok 128 - syllable and grapheme spans reconstruct supported words without source loss
+ok 144 - syllable and grapheme spans reconstruct supported words without source loss
   ---
-  duration_ms: 0.948362
+  duration_ms: 1.560635
   type: 'test'
   ...
 # Subtest: empty input is valid and non-string input is rejected
-ok 129 - empty input is valid and non-string input is rejected
+ok 145 - empty input is valid and non-string input is rejected
   ---
-  duration_ms: 0.315761
+  duration_ms: 0.663644
   type: 'test'
   ...
 # Subtest: three-consonant groups keep stop + glide together as the next onset
-ok 130 - three-consonant groups keep stop + glide together as the next onset
+ok 146 - three-consonant groups keep stop + glide together as the next onset
   ---
-  duration_ms: 0.457226
+  duration_ms: 1.151328
   type: 'test'
   ...
 # Subtest: two-consonant groups still close the preceding syllable, except v+h
-ok 131 - two-consonant groups still close the preceding syllable, except v+h
+ok 147 - two-consonant groups still close the preceding syllable, except v+h
   ---
-  duration_ms: 0.215548
+  duration_ms: 0.552012
   type: 'test'
   ...
 # Subtest: an apostrophe after an elided vowel joins one phonological word
-ok 132 - an apostrophe after an elided vowel joins one phonological word
+ok 148 - an apostrophe after an elided vowel joins one phonological word
   ---
-  duration_ms: 0.279953
+  duration_ms: 0.667584
   type: 'test'
   ...
 # Subtest: ŋ is accepted as an older spelling of niggahīta
-ok 133 - ŋ is accepted as an older spelling of niggahīta
+ok 149 - ŋ is accepted as an older spelling of niggahīta
   ---
-  duration_ms: 0.065699
+  duration_ms: 0.167803
   type: 'test'
   ...
 # Subtest: word-final sandhi consonants are informational, other finals stay warnings
-ok 134 - word-final sandhi consonants are informational, other finals stay warnings
+ok 150 - word-final sandhi consonants are informational, other finals stay warnings
   ---
-  duration_ms: 0.078851
+  duration_ms: 0.192197
   type: 'test'
   ...
-1..134
-# tests 134
+# Subtest: spaced elisions, editorial hyphens and sandhi quotes join one word
+ok 151 - spaced elisions, editorial hyphens and sandhi quotes join one word
+  ---
+  duration_ms: 0.663231
+  type: 'test'
+  ...
+# Subtest: circumflex vowels of older editions and footnote markers are handled
+ok 152 - circumflex vowels of older editions and footnote markers are handled
+  ---
+  duration_ms: 0.453744
+  type: 'test'
+  ...
+1..152
+# tests 152
 # suites 0
-# pass 134
+# pass 152
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1510.383814
+# duration_ms 2596.270923

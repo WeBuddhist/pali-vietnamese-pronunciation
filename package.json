@@ -1,6 +1,6 @@
 {
   "name": "pali-vietnamese-pronunciation",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Deterministic Roman Pali to Vietnamese pronunciation aids, with source alignment and explicit pronunciation profiles.",
   "type": "module",
   "main": "./src/index.js",

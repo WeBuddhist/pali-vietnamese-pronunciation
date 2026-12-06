@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0 — 2026-12-06
+
+Tested against WeBuddhist's own Roman chanting texts (3,313 lines) and 42 further suttas. Readings of `brahma`-type words and of `vy`/`hy` change; both profile versions are now 0.3.0.
+
+Fixed
+
+- Verses in older edition styles no longer reject. On the chanting texts, rejected lines fell from 259 to 1 (a source typo, `diṭṭḥo`).
+  - Elision with a space after the apostrophe: `n' atthi`, `yass' indriyāni`.
+  - Editorial hyphens: `na-ppasahati`, `eva-m-esa`, `āragge-r-iva`.
+  - Circumflex and macron vowels: `nâdhigacchati`, `aggîva`, `sȏpapajjati`, `pattō`.
+  - Markdown footnote markers such as `[^f1]` pass through untouched.
+  - A quotation closed against sandhi: `unnata’nti`.
+- `sīsaṃnhātā` divides after the niggahīta; it used to produce `xăngn-`.
+- `udayavyayaṃ` and `āruhya` no longer leave a final `v` or `h`.
+
+Changed
+
+- Written `hm` is read `mh`: `brahma → bram-ha` / `brăm-há`. It was `brah-ma` with a warning. Reported as `HM_READ_AS_MH` information; the source text and alignment keep `hm`.
+- Word-final `ñ` before a palatal (`sārañ ca`) is informational.
+
+Added
+
+- 18 more tests (152 in total) and 7 reference cases.
+
 ## 0.2.0 — 2026-12-05
 
 Readings change in this release; both profile versions are now 0.2.0. Regenerate stored output.

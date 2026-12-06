@@ -50,8 +50,18 @@ const OBSTRUENTS = new Set([
 const H_PARTNERS = new Set(['ñ', 'ṇ', 'n', 'm', 'y', 'l', 'ḷ', 'v']);
 const AFTER_H = new Set(['m', 'n', 'ṇ', 'v', 'y']);
 /** Final consonants that ordinary sandhi spelling leaves at a word end (evam eva, etad avoca). */
-const SANDHI_FINALS = new Set(['m', 'd', 'n', 't', 'r']);
+const SANDHI_FINALS = new Set(['m', 'd', 'n', 't', 'r', 'ñ']);
 const ELISION_MARKS = new Set(["'", '\u2019', '\u02BC']);
+const HYPHENS = new Set(['-', '\u2010']);
+const CLOSING_QUOTES = new Set(["'", '\u2019', '"', '\u201D']);
+const INLINE_SPACE = /^[ \t\u00A0]$/u;
+const NASAL_LETTERS = new Set(['n', 'ñ', 'ṅ', 'm']);
+/** Older editions mark a sandhi contraction with a circumflex (câ, nâ, sȏ); the vowel is long. */
+const VOWEL_ALIASES = new Map([
+  ['â', 'ā'], ['î', 'ī'], ['û', 'ū'], ['ê', 'e'], ['ô', 'o'], ['ō', 'o'], ['ȏ', 'o'], ['ē', 'e'],
+  ['Â', 'Ā'], ['Î', 'Ī'], ['Û', 'Ū'], ['Ê', 'E'], ['Ô', 'O'], ['Ō', 'O'], ['Ȏ', 'O'], ['Ē', 'E'],
+]);
+const VOWEL_ALIAS_PATTERN = /[âîûêôōȏēÂÎÛÊÔŌȎĒ]/gu;
 const WORD_CHARACTER = /[\p{L}\p{M}]/u;
 const LETTER = /\p{L}/u;
 const MARK = /\p{M}/u;
@@ -61,7 +71,8 @@ const SEGMENTER = new Intl.Segmenter('und', { granularity: 'grapheme' });
  * Normalize a processing view while retaining the original and its alignment.
  * `spans` partitions both strings. An unchanged code point has an exact 1:1
  * span; a composed/reordered group may have a conservative many:many span.
- * The spelling aliases are ṁ -> ṃ and the older ŋ -> ṃ, with their uppercase forms.
+ * The spelling aliases are ṁ -> ṃ, the older ŋ -> ṃ, and the circumflex or macron
+ * vowels of older editions (â -> ā, î -> ī, û -> ū, ê/ē -> e, ô/ō/ȏ -> o).
  */
 export function normalizePali(raw) {
   if (typeof raw !== 'string') throw new TypeError('Pāli input must be a string');
@@ -72,7 +83,8 @@ export function normalizePali(raw) {
 
   for (const { segment } of SEGMENTER.segment(raw)) {
     const normalized = segment.normalize('NFC')
-      .replace(/[ṁŋ]/g, 'ṃ').replace(/[ṀŊ]/g, 'Ṃ').normalize('NFC');
+      .replace(/[ṁŋ]/g, 'ṃ').replace(/[ṀŊ]/g, 'Ṃ')
+      .replace(VOWEL_ALIAS_PATTERN, letter => VOWEL_ALIASES.get(letter)).normalize('NFC');
     const before = Array.from(segment);
     const after = Array.from(normalized);
     let prefix = 0;
@@ -147,12 +159,30 @@ function wordCharacterFlags(points, normalization) {
     const word = original.some(char => LETTER.test(char)) || original.every(char => MARK.test(char));
     flags.fill(word, span.normalizedStart, span.normalizedEnd);
   }
-  // An apostrophe directly after a consonant and directly before a letter marks
-  // an elided vowel: the consonant belongs to the following syllable.
+  // Markdown footnote references such as [^f1] are not Pāli.
+  for (let i = 0; i < points.length - 2; i++) {
+    if (points[i] !== '[' || points[i + 1] !== '^') continue;
+    let end = i + 2;
+    while (end < points.length && end - i <= 24 && points[end] !== ']' && !/\s/u.test(points[end])) end++;
+    if (points[end] === ']') flags.fill(false, i, end + 1);
+  }
+  const letterAt = index => flags[index] && LETTER.test(points[index] ?? '');
   for (let i = 1; i < points.length - 1; i++) {
-    if (!ELISION_MARKS.has(points[i]) || !flags[i - 1] || !flags[i + 1]) continue;
+    if (flags[i] || !letterAt(i - 1)) continue;
     const before = points[i - 1].toLowerCase();
-    if (LETTER.test(points[i + 1]) && CONSONANTS.has(before) && before !== 'ṃ') flags[i] = true;
+    // An apostrophe after a consonant marks an elided vowel: the consonant
+    // belongs to the following syllable, also when editions put a space after
+    // the apostrophe (n' atthi, yass' indriyāni).
+    if (ELISION_MARKS.has(points[i]) && CONSONANTS.has(before) && before !== 'ṃ') {
+      let next = i + 1;
+      while (next < points.length && INLINE_SPACE.test(points[next])) next++;
+      if (letterAt(next)) { flags.fill(true, i, next); continue; }
+    }
+    // A hyphen between letters is editorial: na-ppasahati, eva-m-esa, sammā-sambuddho.
+    if (HYPHENS.has(points[i]) && letterAt(i + 1)) { flags[i] = true; continue; }
+    // A quotation closed against sandhi: “…unnata”nti is read unnatanti.
+    if (CLOSING_QUOTES.has(points[i]) && VOWELS.has(before) && letterAt(i + 1) && letterAt(i + 2)
+      && NASAL_LETTERS.has(points[i + 1].toLowerCase()) && !VOWELS.has(points[i + 2].toLowerCase())) flags[i] = true;
   }
   return flags;
 }
@@ -169,7 +199,7 @@ function readGraphemes(points, start, end, rawRange) {
     const text = points.slice(i, i + width).join('');
     const value = text.toLowerCase();
     const kind = VOWELS.has(value) ? 'vowel' : CONSONANTS.has(value) ? 'consonant'
-      : ELISION_MARKS.has(value) ? 'elision' : 'unknown';
+      : (ELISION_MARKS.has(value) || HYPHENS.has(value) || CLOSING_QUOTES.has(value) || INLINE_SPACE.test(value)) ? 'elision' : 'unknown';
     graphemes.push({ text, value, kind, sourceStart: i, sourceEnd: i + width, ...rawRange(i, i + width) });
     i += width;
   }
@@ -258,12 +288,15 @@ function syllabify(graphemes, issues, rawRange) {
         add('NIGGAHITA_POSITION', 'A consonant sequence ending in niggahīta before a vowel needs source review.', 'error', between);
       } else {
         const values = between.map(grapheme => grapheme.value);
+        // Niggahīta always closes its syllable; whatever follows starts the next (sīsaṃ-nhātā).
+        const afterNiggahita = values.length > 2 && values[0] === 'ṃ';
         const keepPair = (values.length === 3 && GLIDES.has(values[2]) && OBSTRUENTS.has(values[1]))
-          || (values.length === 2 && values[0] === 'v' && values[1] === 'h');
-        coda = between.slice(0, keepPair ? -2 : -1);
-        nextOnset = between.slice(keepPair ? -2 : -1);
+          // v, and h before a glide, cannot close a Vietnamese syllable: they start the next one.
+          || (values.length === 2 && (values[0] === 'v' || (values[0] === 'h' && GLIDES.has(values[1]))));
+        coda = afterNiggahita ? between.slice(0, 1) : between.slice(0, keepPair ? -2 : -1);
+        nextOnset = afterNiggahita ? between.slice(1) : between.slice(keepPair ? -2 : -1);
         if (between.length > 2) {
-          if (!(keepPair && routineMedialPair(values[0], values[1]))) {
+          if (!(afterNiggahita ? routineOnset(nextOnset) : keepPair && routineMedialPair(values[0], values[1]))) {
             add('COMPLEX_CLUSTER', 'A cluster of three or more consonant graphemes is provisionally split; review the boundary.', 'warning', between);
           }
         } else if (!routineMedialPair(between[0].value, between[1].value)) {

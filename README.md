@@ -1,6 +1,6 @@
 # Pāli → Vietnamese pronunciation
 
-**Version 0.2.0 — a working converter with two documented reading profiles.**
+**Version 0.3.0 — a working converter with two documented reading profiles.**
 
 Input is Unicode Roman Pāli. Output is a Vietnamese pronunciation aid, with the original text, syllable alignment, phoneme features, rule identifiers and review issues retained. This package does not translate meaning. It works on the actual input words, including their endings; it does not replace them with dictionary lemmas.
 
@@ -125,8 +125,8 @@ Warnings indicate unusual clusters, codas with no Vietnamese spelling (`h`, `r`,
 All offsets are **Unicode code-point offsets**, with an inclusive start and exclusive end. They are not JavaScript UTF-16 indices or UTF-8 byte positions. Use `Array.from(text).slice(start,end).join('')` when extracting a span in JavaScript.
 
 * `sourceText` is the untouched input.
-* `normalizedText` is the NFC processing view, with the explicit `ṁ → ṃ` and `ŋ → ṃ` spelling aliases.
-* An apostrophe after an elided vowel (`n’atthi`, `tatr’ime`) is read through: the syllable's source range covers it and the output omits it. A quotation mark after a vowel or `ṃ` (`sutaṃ’ti`) stays a separator.
+* `normalizedText` is the NFC processing view, with the explicit spelling aliases `ṁ ŋ → ṃ` and the circumflex vowels of older editions (`â → ā`, `î → ī`, `û → ū`, `ê → e`, `ô → o`).
+* An apostrophe after an elided vowel (`n’atthi`, `n' atthi`, `tatr’ime`) and an editorial hyphen (`eva-m-esa`) are read through: the syllable's source range covers it and the output omits it. A quotation mark after a vowel or `ṃ` (`sutaṃ’ti`) stays a separator.
 * `normalizationSpans` maps that processing view back to raw input. `normalizationChanges` distinguishes canonical composition from the spelling alias.
 * `alignment` links normalized-source and raw-source ranges to output ranges. A `syllable-separator` has an empty source range because it is formatting introduced by the renderer.
 * Output positions always refer to `previewText`, as declared by `alignmentText`. When conversion succeeds, `phoneticText` and `previewText` are equal.

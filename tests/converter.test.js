@@ -110,3 +110,19 @@ test('every glide reading is still aligned to its source syllable', () => {
   const syllables = result.alignment.filter(unit => unit.kind === 'syllable');
   assert.deepEqual(syllables.map(unit => unit.sourceText), ['Gan', 'tvā', 'dvā', 'raṃ']);
 });
+
+test('brahma is read bram-ha, reported as information, with the source unchanged', () => {
+  const result = chant('Brahmā brāhmaṇo');
+  assert.equal(result.phoneticText, 'Brăm-ha bram-há-nô');
+  assert.equal(result.needsReview, false);
+  assert.ok(result.issues.some(issue => issue.code === 'HM_READ_AS_MH' && issue.severity === 'info'));
+  assert.deepEqual(result.alignment.filter(unit => unit.kind === 'syllable').map(unit => unit.sourceText), ['Brah', 'mā', 'brāh', 'ma', 'ṇo']);
+});
+
+test('a verse in an older edition style converts in strict mode', () => {
+  const verse = "papahīnassa n' atthi jāgarato bhayaṃ[^f1], sārañ ca sārato ñatvā nâdhigacchati.";
+  const result = chant(verse);
+  assert.equal(result.conversionStatus, 'complete');
+  assert.equal(result.needsReview, false);
+  assert.equal(result.phoneticText, 'pá-pá-hi-nắt-xá nắt-thí cha-gá-rá-tô phá-giăng[^f1], xa-ranh chá xa-rá-tô nhắt-va na-thí-gắt-chá-tí.');
+});

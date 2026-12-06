@@ -21,7 +21,7 @@ function freezeProfile(profile) {
 
 export const PROFILES = Object.freeze({
   'vi-study': freezeProfile({
-    id: 'vi-study', version: '0.2.0', label: 'Vietnamese study aid',
+    id: 'vi-study', version: '0.3.0', label: 'Vietnamese study aid',
     description: 'Hybrid Vietnamese/Pāli spelling retaining ā, ī, ū; inspired by existing learner readings, with explicit corrections and loss reporting.',
     onsets: {...commonOnsets},
     vowels: {a: 'a', 'ā': 'ā', i: 'i', 'ī': 'ī', u: 'u', 'ū': 'ū', e: 'ê', o: 'ô'},
@@ -37,7 +37,7 @@ export const PROFILES = Object.freeze({
     ]
   }),
   'vi-chant': freezeProfile({
-    id: 'vi-chant', version: '0.2.0', label: 'Vietnamese chanting aid',
+    id: 'vi-chant', version: '0.3.0', label: 'Vietnamese chanting aid',
     description: 'A consistent traditional-style approximation informed by Hộ Pháp and Vietnamese chanting examples; not a verbatim reproduction of one book.',
     onsets: {...commonOnsets, gh: 'gh', j: 'ch', jh: 'ch', dh: 'th', 'ḍh': 'th', bh: 'ph', y: 'gi'},
     vowels: {a: 'a', 'ā': 'a', i: 'i', 'ī': 'i', u: 'u', 'ū': 'u', e: 'ê', o: 'ô'},

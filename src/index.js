@@ -2,7 +2,7 @@ import { analyzePali, normalizePali } from './pali.js';
 import { PROFILES, PALI_FEATURES, addAcute } from './profiles.js';
 
 export { analyzePali, normalizePali, PROFILES };
-export const ENGINE_VERSION = '0.2.0';
+export const ENGINE_VERSION = '0.3.0';
 
 const FRONT_VOWELS = new Set(['i', 'ī', 'e']);
 const VELARS = new Set(['k', 'kh', 'g', 'gh']);
@@ -118,6 +118,14 @@ function codaReading(grapheme, vowel, nextOnset, profile, options, issues, ruleI
     ruleIds.push('coda.y-offglide');
     return {text: ['i', 'ī'].includes(vowel) ? 'y' : 'i', stop: false};
   }
+  if (p === 'h' && nextOnset === 'm') {
+    // brahma is recited bramha in the living traditions, and Vietnamese cannot
+    // end a syllable in h. The source keeps hm; only the reading changes.
+    ruleIds.push('coda.hm-read-mh');
+    issues.push(makeIssue('HM_READ_AS_MH',
+      'Written hm is read mh, as in traditional recitation (brahma → bram-ha).', 'info', grapheme, {phoneme: p}));
+    return {text: 'm', stop: false};
+  }
   if (p === 'l' || p === 'ḷ') {
     // ll, ly, lh and ḷh are ordinary Pāli conjuncts. Vietnamese has no final l:
     // traditional chanting books write n (salla → xan-lá); study keeps l.
@@ -139,7 +147,7 @@ function codaReading(grapheme, vowel, nextOnset, profile, options, issues, ruleI
   return {text: '', stop: false};
 }
 
-function renderSyllable(syllable, nextSyllable, profile, options) {
+function renderSyllable(syllable, nextSyllable, profile, options, previousSyllable) {
   const issues = [];
   const ruleIds = [];
   const vowel = syllable.vowelGrapheme.value;
@@ -148,6 +156,11 @@ function renderSyllable(syllable, nextSyllable, profile, options) {
   const onsetParts = syllable.onsetGraphemes.map((g, index, all) =>
     onsetReading(g, vowel, index === all.length - 1, profile, issues, ruleIds));
   const lastOnset = onsetValues.length - 1;
+  // h + m is read m + h (see the coda rule): this syllable begins with the h.
+  if (onsetValues.length === 1 && onsetValues[0] === 'm' && previousSyllable?.codaGraphemes.at(-1)?.value === 'h') {
+    onsetParts[0] = 'h';
+    ruleIds.push('onset.hm-read-mh');
+  }
   // Vietnamese medial glide: optional traditional w-like v (va → voa, tvā → toa).
   let medial = '';
   if (options.labialV === 'glide' && onsetValues[lastOnset] === 'v' && GLIDE_MEDIAL[vowel]) {
@@ -272,7 +285,7 @@ export function convertPaliToVietnamese(text, options = {}) {
     const after = normalizedPoints.slice(span.normalizedStart, span.normalizedEnd).join('');
     if (before === after) return [];
     const nfc = before.normalize('NFC');
-    const alias = /[ṁṀŋŊ]/u.test(nfc);
+    const alias = /[ṁṀŋŊâîûêôōȏēÂÎÛÊÔŌȎĒ]/u.test(nfc);
     return [{...span, before, after, kind: alias ? (before === nfc ? 'niggahita-alias' : 'nfc-and-niggahita-alias') : 'nfc'}];
   });
   const issues = [...analysis.issues];
@@ -306,7 +319,7 @@ export function convertPaliToVietnamese(text, options = {}) {
       appendUnresolved(token);
       continue;
     }
-    const parts = token.syllables.map((syllable, i) => renderSyllable(syllable, token.syllables[i + 1], profile, config));
+    const parts = token.syllables.map((syllable, i) => renderSyllable(syllable, token.syllables[i + 1], profile, config, token.syllables[i - 1]));
     issues.push(...parts.flatMap(part => part.issues));
     if (parts.some(part => part.issues.some(item => item.severity === 'error'))) {
       appendUnresolved(token);

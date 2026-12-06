@@ -184,6 +184,10 @@ test('two-consonant groups still close the preceding syllable, except v+h', () =
   assert.equal(split('katvā'), 'kat-vā');
   assert.equal(split('jivhā'), 'ji-vhā');
   assert.equal(split('mūḷha'), 'mūḷ-ha');
+  assert.equal(split('udayavyayaṃ'), 'u-da-ya-vya-yaṃ');
+  assert.equal(split('āruhya'), 'ā-ru-hya');
+  assert.equal(split('sīsaṃnhātā'), 'sī-saṃ-nhā-tā');
+  assert.deepEqual(words('sīsaṃnhātā')[0].issues, []);
 });
 
 test('an apostrophe after an elided vowel joins one phonological word', () => {
@@ -209,4 +213,19 @@ test('word-final sandhi consonants are informational, other finals stay warnings
   assert.equal(words('evam')[0].issues[0].severity, 'info');
   assert.equal(words('etad')[0].issues[0].severity, 'info');
   assert.equal(words('etak')[0].issues[0].severity, 'warning');
+});
+
+test('spaced elisions, editorial hyphens and sandhi quotes join one word', () => {
+  assert.equal(split("yass' indriyāni"), 'yas-sin-dri-yā-ni');
+  assert.equal(split('na-ppasahati'), 'nap-pa-sa-ha-ti');
+  assert.equal(split('āragge-r-iva'), 'ā-rag-ge-ri-va');
+  assert.equal(split('unnata’nti'), 'un-na-tan-ti');
+  // A line break ends an elision, and a dash is not a hyphen.
+  assert.equal(words("n'\natthi").length, 2);
+  assert.deepEqual(words('sutaṃ—ekaṃ').map(token => token.text), ['sutaṃ', 'ekaṃ']);
+});
+
+test('circumflex vowels of older editions and footnote markers are handled', () => {
+  assert.equal(normalizePali('câmattaññuṃ aggîva sȏpapajjati').normalized, 'cāmattaññuṃ aggīva sopapajjati');
+  assert.deepEqual(words('kate[^f1] pure').map(token => token.text), ['kate', 'pure']);
 });

@@ -125,13 +125,13 @@ test('strict mode rejects unknown input while preview marks and preserves each u
 });
 
 test('review warnings remain visible even when structural conversion completes', () => {
-  const result = convert('brahma');
+  const result = convert('arhati');
   assert.equal(result.conversionStatus, 'complete');
   assert.equal(typeof result.phoneticText, 'string');
   assert.equal(result.reviewStatus, 'unreviewed');
   assert.equal(result.needsReview, true);
   assert.ok(result.issues.some(issue => issue.code === 'NON_VIETNAMESE_CODA' && issue.severity === 'warning'));
-  assertAlignment(result, 'brahma');
+  assertAlignment(result, 'arhati');
 });
 
 test('generated mappings are not fed through other source-replacement rules', () => {
