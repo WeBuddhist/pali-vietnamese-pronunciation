@@ -8,7 +8,7 @@ The JavaScript library has **no runtime dependencies**. It runs in Node and mode
 
 The profiles are researched approximations, not teacher-certified transcriptions. Read [MAPPING.md](MAPPING.md) for the full mapping and [docs/SOURCES.md](docs/SOURCES.md) for primary sources. [docs/VALIDATION.md](docs/VALIDATION.md) records what was tested and what the measurements establish.
 
-For repository setup, see [PUBLISHING.md](PUBLISHING.md). Changes and contributions are documented in [CHANGELOG.md](CHANGELOG.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
+For how releases reach the `pali_script_convertor` package, see [PUBLISHING.md](PUBLISHING.md). Changes and contributions are documented in [CHANGELOG.md](CHANGELOG.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Try it
 
@@ -119,6 +119,18 @@ In strict mode, an unsupported letter or a sequence that cannot be syllabified r
 Warnings indicate unusual clusters, codas with no Vietnamese spelling (`h`, `r`, `v`) or source spelling that needs review. The ordinary Pāli conjuncts (`ndr`, `ntv`, `sm`, `mh`, `ñh`, `yh`, `ly`, `tv`, `dv`, `by`, `br` and the like) and sandhi-final `m d n t r` do not raise warnings. Information issues explain expected losses or profile conventions. A result can be `complete` while carrying warnings: complete means the engine accounted for the text, not that it settled its pronunciation.
 
 **Every result has `reviewStatus:'unreviewed'`.** The engine never claims human approval. `needsReview` is a convenience flag for warning/error issues; `false` does not mean a teacher has checked the text.
+
+## Other scripts
+
+This converter reads Roman Pāli only. For Pāli in Devanagari, Sinhala, Thai, Myanmar, Khmer and other scripts, use [WeBuddhist/pali_scripts_convertor](https://github.com/WeBuddhist/pali_scripts_convertor) (npm: `pali_script_convertor`). From version 1.1.0 it bundles this engine and exposes `convertPaliToVietnamese`, which romanises the input and then applies the same rules:
+
+```js
+const { convertPaliToVietnamese } = require('pali_script_convertor');
+convertPaliToVietnamese('बुद्धं सरणं गच्छामि', { profile: 'vi-chant' }).phoneticText;
+// Bút-thăng xá-rá-năng gắt-cha-mí
+```
+
+Fourteen scripts give the same reading as the Roman text; Assamese, Tai Tham and Tibetan do not yet romanise cleanly there.
 
 ## Source and output alignment
 
